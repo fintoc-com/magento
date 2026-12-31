@@ -162,7 +162,13 @@ For standalone development, `composer.json` uses the public Mage-OS mirror only 
 `magento/framework`, which is not available on Packagist. Other packages are resolved
 from Packagist. No Adobe Marketplace credentials are needed for this snapshot.
 
-Install the snapshot with PHP 8.2 and the extensions required by Magento:
+From the root of a Git checkout, run `make` for offline help. With PHP 8.2, the Magento
+extensions and Composer 2, run `make setup` to validate and install the locked
+dependencies in `vendor/`. Repeat `make setup` after an interrupted install.
+The module manages no services, so `make teardown` keeps dependencies and
+leaves the external Magento installation untouched.
+
+Run `make validate` for the standalone Composer check. The native commands remain available:
 
 ```sh
 composer install --no-plugins --no-scripts
@@ -226,7 +232,17 @@ This module includes unit tests following Magento 2 testing conventions.
     - Composer-based projects: `composer install` (without `--no-dev`), or `composer install --dev` depending on your setup.
   - Ensure Magento’s unit test framework config is present at `dev/tests/unit/phpunit.xml.dist`.
 
-- Running tests
+- From the module root, point `MAGENTO_ROOT` at a local Magento development
+  installation where `app/code/Fintoc/Payment` is this checkout or a symlink to it.
+  The standalone setup does not install Magento or PHPUnit.
+
+  ```sh
+  export MAGENTO_ROOT=/path/to/magento
+  make test-file FILE=Test/Unit/Block/Info/FintocTest.php
+  make test
+  ```
+
+- Running tests directly
   - From project root, run:
     - `vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist app/code/Fintoc/Payment/Test/Unit`
   - To run a single test file:

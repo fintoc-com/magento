@@ -1,0 +1,3 @@
+/Makefile export-ignore
+/scripts/unit-tests.sh export-ignore
+/Test/make.sh export-ignore

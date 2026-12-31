@@ -162,11 +162,11 @@ For standalone development, `composer.json` uses the public Mage-OS mirror only 
 `magento/framework`, which is not available on Packagist. Other packages are resolved
 from Packagist. No Adobe Marketplace credentials are needed for this snapshot.
 
-From the module root, run `make` for offline help. With PHP 8.2, the Magento
+From the root of a Git checkout, run `make` for offline help. With PHP 8.2, the Magento
 extensions and Composer 2, run `make setup` to validate and install the locked
-dependencies in `vendor/`. Repeat it after an interrupted install. `MODE=deps`
-does the same because the module owns no services. `make teardown` keeps
-dependencies and leaves the external Magento installation untouched.
+dependencies in `vendor/`. Repeat `make setup` after an interrupted install.
+The module manages no services, so `make teardown` keeps dependencies and
+leaves the external Magento installation untouched.
 
 Run `make validate` for the standalone Composer check. The native commands remain available:
 
